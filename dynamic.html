@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Паспорт рабочего места — Динамическая страница</title>
+</head>
+<body>
+  <header>
+    <h1>Паспорт рабочего места</h1>
+    <nav>
+      <a href="index.html">Статическая</a> | 
+      <a href="dynamic.html">Динамическая</a> | 
+      <a href="reports/pr1.html">Отчёт по ПР1</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Параметры системы</h2>
+      <table id="params-table">
+        <tr><th>Параметр</th><th>Значение</th></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Устройства</h2>
+      <table id="devices-table">
+        <tr><th>Устройство</th><th>Группа</th></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Программное обеспечение</h2>
+      <table id="software-table">
+        <tr><th>Программа</th><th>Вид ПО</th><th>Назначение</th></tr>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    fetch("data/workstation.json")
+      .then(r => r.json())
+      .then(data => {
+        const paramsTable = document.getElementById("params-table");
+        data.params.forEach(item => {
+          const row = paramsTable.insertRow();
+          row.insertCell().textContent = item.name;
+          row.insertCell().textContent = item.value;
+        });
+
+        const devicesTable = document.getElementById("devices-table");
+        data.devices.forEach(item => {
+          const row = devicesTable.insertRow();
+          row.insertCell().textContent = item.name;
+          row.insertCell().textContent = item.group;
+        });
+
+        const softwareTable = document.getElementById("software-table");
+        data.software.forEach(item => {
+          const row = softwareTable.insertRow();
+          row.insertCell().textContent = item.name;
+          row.insertCell().textContent = item.type;
+          row.insertCell().textContent = item.purpose;
+        });
+      });
+  </script>
+</body>
+</html>
